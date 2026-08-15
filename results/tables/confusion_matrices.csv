@@ -1,0 +1,9 @@
+,,Pred NT,Pred ASD
+AI_aggregate,True NT,28.0,22.0
+AI_aggregate,True ASD,25.0,25.0
+AI_normalized,True NT,0.56,0.44
+AI_normalized,True ASD,0.5,0.5
+HITL_aggregate,True NT,33.0,17.0
+HITL_aggregate,True ASD,15.0,35.0
+HITL_normalized,True NT,0.66,0.34
+HITL_normalized,True ASD,0.3,0.7

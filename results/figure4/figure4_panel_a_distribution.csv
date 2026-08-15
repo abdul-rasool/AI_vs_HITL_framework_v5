@@ -1,0 +1,9 @@
+category,ai_probability_mass,human_weighted_mass,ai_nonzero_score_count
+angry,69.69,35.5976190476,519
+disgust,1.43,26.419047619,49
+fear,44.37,32.2142857143,493
+happy,229.89,317.3523809524,578
+sad,105.24,47.6880952381,532
+surprise,24.76,114.25,347
+neutral,167.42,247.869047619,587
+NPF,0.0,178.6095238095,0

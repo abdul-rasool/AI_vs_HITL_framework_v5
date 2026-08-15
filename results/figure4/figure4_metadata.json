@@ -1,0 +1,26 @@
+{
+  "source_project": "D:\\xyz\\petr\\1\\2nd round\\3rd_red_round\\human-in-the-loop-machine-learning-study-main",
+  "source_ai_features": "D:\\xyz\\petr\\1\\2nd round\\3rd_red_round\\human-in-the-loop-machine-learning-study-main\\features\\AI\\facial",
+  "source_pure_human_features": "D:\\xyz\\petr\\1\\2nd round\\3rd_red_round\\human-in-the-loop-machine-learning-study-main\\features\\pure_human\\facial",
+  "source_humanized_features": "D:\\xyz\\petr\\1\\2nd round\\3rd_red_round\\human-in-the-loop-machine-learning-study-main\\features\\AI_Humanized\\facial\\thresholds",
+  "panel_a_definition": "AI probability mass is the sum of positive FEFE probabilities; human mass is the sum of weighted pure-human feature columns, including NPF.",
+  "panel_b_frequency_definition": "Counts of all positive AI class-probability values, binned by their lower confidence tenth; scores below 0.1 are grouped as <0.1.",
+  "panel_b_replacement_definition": "A frame is replaced only when the original AI maximum is below the threshold and the stored humanized row is one-hot with a different dominant class. Row changes also include normalization of retained high-confidence AI rows and are reported separately.",
+  "panel_a_metadata": {
+    "n_videos": 100,
+    "n_frames": 1000,
+    "ai_mass_total": 642.8,
+    "human_mass_total": 1000.0
+  },
+  "thresholds": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5",
+    "0.6",
+    "0.7",
+    "0.8",
+    "0.9"
+  ]
+}

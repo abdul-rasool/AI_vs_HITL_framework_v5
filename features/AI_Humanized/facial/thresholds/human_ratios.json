@@ -1,0 +1,47 @@
+{
+    "0.1": {
+        "total_human_annotations": 282.0,
+        "total_frames": 1000,
+        "overall_human_ratio": 28.2
+    },
+    "0.2": {
+        "total_human_annotations": 282.0,
+        "total_frames": 1000,
+        "overall_human_ratio": 28.2
+    },
+    "0.3": {
+        "total_human_annotations": 300.0,
+        "total_frames": 1000,
+        "overall_human_ratio": 30.0
+    },
+    "0.4": {
+        "total_human_annotations": 353.0,
+        "total_frames": 1000,
+        "overall_human_ratio": 35.3
+    },
+    "0.5": {
+        "total_human_annotations": 439.0,
+        "total_frames": 1000,
+        "overall_human_ratio": 43.9
+    },
+    "0.6": {
+        "total_human_annotations": 501.0,
+        "total_frames": 1000,
+        "overall_human_ratio": 50.1
+    },
+    "0.7": {
+        "total_human_annotations": 545.0,
+        "total_frames": 1000,
+        "overall_human_ratio": 54.5
+    },
+    "0.8": {
+        "total_human_annotations": 571.0,
+        "total_frames": 1000,
+        "overall_human_ratio": 57.1
+    },
+    "0.9": {
+        "total_human_annotations": 597.0,
+        "total_frames": 1000,
+        "overall_human_ratio": 59.7
+    }
+}
