@@ -218,3 +218,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Restricted human-subject data: never commit
+data/
+.env
+.env.*
+.streamlit/secrets.toml
