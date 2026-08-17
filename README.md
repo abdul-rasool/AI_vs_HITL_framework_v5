@@ -4,7 +4,7 @@ This repository contains the code, feature files, figures, and analysis outputs 
 
 ## Repository status
 
-This repository is intended for restricted internal review and reruns by authorized study personnel. Keep the GitHub repository private. It contains sensitive human-subject source material and raw crowdsourcing exports; do not make it public or share it outside the approved study team.
+This repository is intended for restricted internal review and reruns by authorized study personnel. Keep the GitHub repository private. Raw participant frames, participant-linked metadata, and raw crowdsourcing exports are excluded and retained only in approved restricted storage.
 
 The study data are governed by the applicable consent and institutional review procedures, including Stanford IRB protocol 39562. GitHub access should be limited to people authorized by the study team.
 
@@ -44,7 +44,7 @@ To start at a later stage or write outputs to another directory:
 ./run.sh --output rerun
 ```
 
-The pipeline expects the repository data and feature directories to be available. A full rerun can overwrite or regenerate files under `features/` and `results/`; preserve the current final outputs before experimenting with alternate settings.
+The pipeline expects the project data and feature directories to be available. A full rerun requires separately authorized access to the excluded data, placed in the expected `data/` layout. A rerun can overwrite or regenerate files under `features/` and `results/`; preserve the current final outputs before experimenting with alternate settings.
 
 ## Main analysis conventions
 
@@ -57,10 +57,12 @@ The pipeline expects the repository data and feature directories to be available
 
 ## Data protection
 
-The following paths contain sensitive material and must remain access-restricted:
+The following material is retained outside this repository in approved restricted storage:
 
 - `data/frames/`: participant still frames.
 - `data/crowdsource annotations/`: participant-linked labels and raw worker annotation exports.
+
+These paths must never be committed to this repository.
 
 Do not commit credentials, API keys, `.env` files, or service-account files. The repository `.gitignore` excludes common environment and secret-file names, but review `git status` before every push.
 
