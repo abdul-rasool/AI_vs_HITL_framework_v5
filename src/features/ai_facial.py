@@ -7,6 +7,10 @@ import matplotlib.pyplot as plt
 import os
 import json
 import ast
+try:
+    from .utils import numeric_frame_key, sorted_frame_files, write_frame_manifest
+except ImportError:  # direct script execution
+    from utils import numeric_frame_key, sorted_frame_files, write_frame_manifest
 
 
 class FrameProcessor:
@@ -131,8 +135,8 @@ class _FER:
     def predict_emotions(self):
         data = []
 
-        for frame in os.listdir(self.video_path):
-            if frame.endswith(".jpg"):
+        for frame in sorted_frame_files(self.video_path):
+            if frame.lower().endswith((".jpg", ".jpeg", ".png")):
                 frame_path = os.path.join(self.video_path, frame)
                 emotion_scores = self.detector.detect_emotions(frame_path)
 
@@ -188,10 +192,21 @@ class FerEmotionalFeatures:
         self.feature_details = f"{os.path.splitext(self.feature_dir)[0]}_details"
 
     def process(self):
+        video_dirs = sorted(
+            [name for name in os.listdir(self.frames_dir)
+             if os.path.isdir(os.path.join(self.frames_dir, name))],
+            key=numeric_frame_key,
+        )
+        # This manifest is metadata only and makes future extraction joins
+        # auditable without copying participant images into the repository.
+        write_frame_manifest(
+            self.frames_dir,
+            os.path.join(self.feature_details, "frame_manifest_v2.csv"),
+        )
         for video_name in tqdm(
-            os.listdir(self.frames_dir),
+            video_dirs,
             desc="Processing video frames",
-            total=len(os.listdir(self.frames_dir)),
+            total=len(video_dirs),
         ):
             video_name_path = os.path.join(self.frames_dir, video_name)
             if os.path.isdir(video_name_path):
@@ -202,7 +217,7 @@ class FerEmotionalFeatures:
                 )
 
         print(
-            f"Saved {len(os.listdir(self.frames_dir))} csv features\nPath: {self.feature_dir}"
+            f"Saved {len(video_dirs)} csv features\nPath: {self.feature_dir}"
         )
         print("=" * 100)
 

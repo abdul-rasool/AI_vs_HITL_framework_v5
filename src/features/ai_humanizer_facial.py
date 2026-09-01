@@ -3,6 +3,8 @@ from .utils import _sort_facial_files, get_human_facial_features
 from tqdm import tqdm
 import os
 
+AI_COLUMNS = ["angry", "disgust", "fear", "happy", "sad", "surprise", "neutral"]
+
 
 def get_human_labels(df):
     """Get the human emotion label for a given set of features."""
@@ -67,9 +69,12 @@ def replace_annotation_facial(
 
     for idx, row in ai_df.iterrows():
 
-        frame_row = row.values
-        ai_value = frame_row.max()
-        ai_column = row.idxmax()
+        frame_row = pd.to_numeric(row, errors="coerce").fillna(0.0)
+        ai_value = float(frame_row.max())
+        # pandas.idxmax() chooses the first column for an all-zero vector,
+        # creating an arbitrary "angry" winner.  Future reruns treat this as
+        # unresolved until a valid human label is available.
+        ai_column = None if ai_value <= 0 else frame_row.idxmax()
 
         if debug:
             print("{0}".format("-" * 200))
@@ -77,7 +82,7 @@ def replace_annotation_facial(
                 f"Processing \033[1;34mVideo-{video_num}-Frame-{idx}\033[0m (file: {file_name})"
             )
 
-        if ai_value >= threshold:
+        if ai_value >= threshold and ai_column is not None:
             ai_annotation_count += 1
             ai_df.loc[idx, :] = 0
             ai_df.loc[idx, ai_column] = ai_value
@@ -88,13 +93,13 @@ def replace_annotation_facial(
                     f"\n\033[1;31mNo replacement needed\033[0m Label \033[1;32m{ai_column}\033[0m is greater or equal to threshold: {ai_value} >= {threshold}"
                 )
 
-        elif ai_value < threshold:
+        elif ai_value < threshold or ai_column is None:
             human_df = get_human_facial_features(
-                annot_file=annot_file, video_num=video_num % 10, frame=idx
+                annot_file=annot_file, video_num=video_num % 10, frame_id=idx
             )
             human_annotation = get_human_labels(human_df)
             if human_annotation:
-                if human_annotation == ai_column:
+                if ai_column is not None and human_annotation == ai_column:
                     if debug:
                         print(f"\n{ai_df.head(10).to_string(index=False)}")
                         print(
@@ -104,7 +109,7 @@ def replace_annotation_facial(
                             f"\nReference Human Facial Annotations: (file: {annot_file})"
                         )
                         print(human_df.head().to_string(index=False))
-                elif human_annotation != ai_column:
+                elif ai_column is None or human_annotation != ai_column:
                     if debug:
                         print(f"\n{ai_df.head(10).to_string(index=False)}")
                         print(

@@ -70,7 +70,10 @@ class Config:
         
         # Experiments 3: Pure Emotional Human Annotation Features (No AI)
         self.PURE_HUMAN_ANNOTATION_FACIAL_FEATURES_DIR: Path = self.FEATURES_DIR / "pure_human" / "facial"
-        self.PURE_HUMAN_ANNOTATION_GAZE_FEATURES_DIR: Path = self.FEATURES_DIR / "pure_human" / "gaze"        
+        # Gaze has no thresholded pure-human feature matrix.  Use the
+        # humanized-gaze directory as an explicit path alias instead of a
+        # platform-dependent symbolic link.
+        self.PURE_HUMAN_ANNOTATION_GAZE_FEATURES_DIR: Path = self.HUMANIZED_GAZE_FEATURES_DIR
         
         # Experiments 4: Combined Features
         self.COMBINED_FEATURES_DIR: Path = self.FEATURES_DIR / "combined_features"
@@ -107,17 +110,8 @@ class Config:
         for directory in dirs:
             directory.mkdir(parents=True, exist_ok=True)
         
-        # Gaze is having binary features with no thresholds value, thus the pure is corsponded to the HUMANIZED_GAZE_FEATURES_DIR
-        link = self.PURE_HUMAN_ANNOTATION_GAZE_FEATURES_DIR
-        target = os.path.relpath(self.HUMANIZED_GAZE_FEATURES_DIR, link.parent)
-        if link.is_symlink():
-            if os.readlink(link) == target:
-                return
-            os.remove(link)
-        elif link.exists():
-            os.remove(link)
-
-        os.symlink(target, link)
+        # No symlink is created: Windows and restricted execution environments
+        # commonly do not grant symlink privileges.
 
 if __name__ == "__main__":
 

@@ -1,9 +1,57 @@
 import os
 import re
+import csv
 import pandas as pd
 from pathlib import Path
 import matplotlib.pylab as plt
 from PIL import Image
+
+
+def numeric_frame_key(filename: str) -> tuple[int, str]:
+    """Return a stable numeric key for sampled frame filenames.
+
+    Frame names such as ``frame_10.jpg`` must follow ``frame_2.jpg``.  A
+    numeric suffix is preferred; the complete name is used as a deterministic
+    tie breaker for files that do not contain one.
+    """
+    filename = str(filename)
+    matches = re.findall(r"\d+", Path(filename).stem)
+    return (int(matches[-1]) if matches else 10**12, filename.lower())
+
+
+def sorted_frame_files(frame_dir) -> list[str]:
+    """List image files in numeric frame order without changing the source."""
+    frame_dir = Path(frame_dir)
+    return sorted(
+        [p.name for p in frame_dir.iterdir() if p.is_file() and p.suffix.lower() in {".jpg", ".jpeg", ".png"}],
+        key=numeric_frame_key,
+    )
+
+
+def write_frame_manifest(frames_dir, output_path, fps: float | None = None) -> int:
+    """Write an auditable video/frame manifest for an authorized rerun.
+
+    This helper records only frame identifiers and source timing; it does not
+    copy or expose image data.  ``source_frame_index`` is zero-based.
+    """
+    frames_dir, output_path = Path(frames_dir), Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for video_dir in sorted((p for p in frames_dir.iterdir() if p.is_dir()), key=numeric_frame_key):
+        for frame_id, filename in enumerate(sorted_frame_files(video_dir)):
+            source_index = numeric_frame_key(filename)[0]
+            rows.append({
+                "video_id": video_dir.name,
+                "frame_id": frame_id,
+                "frame_filename": filename,
+                "source_frame_index": source_index,
+                "timestamp_seconds": (source_index / fps) if fps else "",
+            })
+    with output_path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=["video_id", "frame_id", "frame_filename", "source_frame_index", "timestamp_seconds"])
+        writer.writeheader()
+        writer.writerows(rows)
+    return len(rows)
 
 
 def _sort_features_folder(features_folder,):
@@ -55,8 +103,13 @@ def _sort_facial_files(directory):
     return sorted_files
 
 
-def get_human_facial_features(annot_file, video_num, frame):
-    """Get the human annotations for a specific frame of a specific video."""
+def get_human_facial_features(annot_file, video_num, frame_id):
+    """Get annotations for an explicit zero-based frame ID.
+
+    The legacy exports are flattened by video and frame, so the offset is
+    derived from the manifest's frame ID rather than an incidental DataFrame
+    row position.  Callers should validate the manifest before joining.
+    """
 
     features_per_frame = (
         8  # though we are ignoring the "no_face_shown_or_only_partially_shown" column
@@ -66,7 +119,9 @@ def get_human_facial_features(annot_file, video_num, frame):
     human_df = human_df.filter(like="feature_")
 
     #              ~ video num   * columns   * num frames
-    start_feature = (video_num * features_per_frame * 10) + (frame * features_per_frame)
+    if frame_id < 0 or frame_id >= 10:
+        raise IndexError(f"frame_id must be in [0, 9], got {frame_id}")
+    start_feature = (video_num * features_per_frame * 10) + (frame_id * features_per_frame)
     end_feature = start_feature + features_per_frame
 
     feature_columns = human_df.columns[start_feature:end_feature]
@@ -90,14 +145,16 @@ def _sort_gaze_files(directory):
     return sorted_files
 
 
-def get_human_gaze_features(annot_file, video_num, frame):
-    """Get the human annotations for a specific frame of a specific video."""
+def get_human_gaze_features(annot_file, video_num, frame_id):
+    """Get gaze annotations for an explicit zero-based frame ID."""
 
     features_per_frame = 1
     human_df = pd.read_csv(annot_file)
     human_df = human_df.filter(like="feature_")
 
-    start_feature = (video_num * features_per_frame * 10) + (frame * features_per_frame)
+    if frame_id < 0 or frame_id >= 10:
+        raise IndexError(f"frame_id must be in [0, 9], got {frame_id}")
+    start_feature = (video_num * features_per_frame * 10) + (frame_id * features_per_frame)
     end_feature = start_feature + features_per_frame
 
     feature_columns = human_df.columns[start_feature:end_feature]

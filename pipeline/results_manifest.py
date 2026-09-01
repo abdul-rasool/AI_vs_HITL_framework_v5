@@ -97,7 +97,7 @@ def threshold_rows():
         accuracies, aurocs = per_fold["accuracy"], per_fold["auroc"]
 
         yield {
-            "paper_item": f"Figure S3/S4 (Th {threshold})",
+            "paper_item": f"Figures S3/S4 (Th {threshold})",
             "experiment": f"humanized_facial_threshold_{threshold}",
             "description": f"HITL FEFE confidence threshold {threshold}",
             "mean_f1": f"{s['mean_f1']:.4f}",
@@ -110,14 +110,34 @@ def threshold_rows():
             "seed": SEED,
             "protocol": CV_PROTOCOL,
             "result_dir": rel(result_dir),
-            "figure_file": rel(THRESHOLD_SWEEP_DIR / "bootstrap_f1_distributions.png"),
+            "figure_file": ";".join([
+                rel(THRESHOLD_SWEEP_DIR / "bootstrap_f1_distributions_corrected.png"),
+                rel(THRESHOLD_SWEEP_DIR / "sensitivity_specificity_f1_corrected.png"),
+            ]),
             "summary_file": rel(result_dir / "cv_outputs" / "summary.json"),
             "folds_file": rel(result_dir / "cv_outputs" / "folds.json"),
         }
 
 
+def asset_rows():
+    """Register paper figures that are generated from existing summaries."""
+    assets = [
+        ("Figure 3", "Threshold-dependent FEFE metrics", "results/threshold_exps/thresholds_exps/confidence_threshold_metrics_corrected.png"),
+        ("Figure 4", "FEFE probability mass and intervention audit", "results/figure4/figure4.png"),
+        ("Figure 8", "Aggregate multimodal metrics with confidence intervals", "results/multimodal_figures/figure8_metrics_ci.png"),
+        ("Figure 9", "AI-only and HITL-enhanced confusion matrices", "results/multimodal_figures/figure9_confusion_matrices.png"),
+        ("Figure 10", "Paired fold-level Wilcoxon comparisons", "results/multimodal_figures/figure10_paired_wilcoxon.png"),
+        ("Figure S5", "Per-threshold precision-recall curves (0.1-0.9)", "results/threshold_exps/thresholds_exps"),
+    ]
+    empty = {field: "" for field in FIELDNAMES}
+    for paper_item, description, figure_file in assets:
+        row = dict(empty)
+        row.update({"paper_item": paper_item, "experiment": "paper_asset", "description": description, "figure_file": figure_file})
+        yield row
+
+
 if __name__ == "__main__":
-    rows = list(kfold_rows()) + list(threshold_rows())
+    rows = list(kfold_rows()) + list(threshold_rows()) + list(asset_rows())
 
     MANIFEST_PATH.parent.mkdir(parents=True, exist_ok=True)
     with open(MANIFEST_PATH, "w", newline="") as f:

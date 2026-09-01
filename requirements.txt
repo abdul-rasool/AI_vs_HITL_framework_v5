@@ -1,0 +1,16 @@
+# Install in the study's authorized Python environment. Exact package versions
+# used for the archived outputs are not asserted by this repository; record the
+# environment with `python -m pip freeze > Test/environment.freeze.txt` before
+# an authorized rerun.
+numpy
+pandas
+scikit-learn
+scipy
+matplotlib
+seaborn
+tqdm
+Pillow
+opencv-python
+torch
+fer
+mediapipe

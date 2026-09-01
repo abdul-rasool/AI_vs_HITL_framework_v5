@@ -1,5 +1,6 @@
 Metric,Mean AI,Mean HITL,Mean Diff (AI-HITL),Wilcoxon p-value,Significant (a=0.05)
 accuracy,0.53,0.68,-0.15,0.0625,False
+precision,0.5591,0.6762,-0.1171,0.125,False
 recall,0.5184,0.6935,-0.1751,0.4375,False
 f1_score,0.5057,0.6802,-0.1744,0.0625,False
 auroc,0.5684,0.7633,-0.1949,0.0625,False

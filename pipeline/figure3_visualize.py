@@ -67,7 +67,7 @@ def main() -> None:
         ax.fill_between(xs, means - stds, means + stds, color=color, alpha=0.1)
 
     ax.set_xlabel(
-        "More AI Features  <---  Confidence Threshold  --->  More Human Features",
+        "Facial confidence threshold",
         fontsize=18,
     )
     ax.set_ylabel("Score", fontsize=18)

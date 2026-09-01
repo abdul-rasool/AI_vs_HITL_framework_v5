@@ -111,10 +111,10 @@ def figure_9_confusion_matrices(ai, hitl, out_dir):
 
 
 def figure_10_paired_tests(ai, hitl, out_dir):
-    metrics = ["accuracy", "recall", "f1_score", "auroc"]
-    labels = ["Accuracy", "Recall", "F1 Score", "AUROC"]
+    metrics = ["accuracy", "precision", "recall", "f1_score", "auroc"]
+    labels = ["Accuracy", "Precision", "Recall", "F1 Score", "AUROC"]
 
-    fig, ax = plt.subplots(figsize=(11, 5.4), dpi=300)
+    fig, ax = plt.subplots(figsize=(16, 7), dpi=300)
     x = np.arange(len(metrics))
     width = 0.26
 
@@ -135,24 +135,24 @@ def figure_10_paired_tests(ai, hitl, out_dir):
                 linewidth=0.6, label=label if i == 0 else None,
             )
 
-        ax.text(x[i] - width, mean_ai + 0.015, f"{mean_ai:.3f}", ha="center", fontsize=9, color="black")
-        ax.text(x[i], mean_hitl + 0.015, f"{mean_hitl:.3f}", ha="center", fontsize=9, color="black")
-        ax.text(x[i] + width, gain + 0.015, f"+{gain:.3f}", ha="center", fontsize=9, color="black")
+        ax.text(x[i] - width, mean_ai + 0.015, f"{mean_ai:.3f}", ha="center", fontsize=13, color="black")
+        ax.text(x[i], mean_hitl + 0.015, f"{mean_hitl:.3f}", ha="center", fontsize=13, color="black")
+        ax.text(x[i] + width, gain + 0.015, f"+{gain:.3f}", ha="center", fontsize=13, color="black")
         ax.text(
             x[i], mean_hitl + 0.075, f"p = {test['p_value']:.4f}",
-            ha="center", fontsize=10, color="black",
+            ha="center", fontsize=14, color="black",
         )
 
     ax.axhline(0, color="grey", linestyle="--", linewidth=0.8)
-    ax.set_ylabel("Score / Improvement", fontsize=12, color="black")
-    ax.set_xlabel("Metrics", fontsize=12, color="black")
+    ax.set_ylabel("Score / Improvement", fontsize=18, color="black")
+    ax.set_xlabel("Metrics", fontsize=18, color="black")
     ax.set_xticks(x)
-    ax.set_xticklabels(labels, fontsize=12, color="black")
+    ax.set_xticklabels(labels, fontsize=16, color="black")
     ax.set_ylim(-0.05, 0.95)
-    ax.tick_params(axis="y", labelsize=10, colors="black")
+    ax.tick_params(axis="y", labelsize=14, colors="black")
     ax.grid(axis="y", linestyle="--", alpha=0.3)
     ax.set_axisbelow(True)
-    ax.legend(fontsize=9, loc="upper left", labelcolor="black")
+    ax.legend(fontsize=12, loc="upper left", labelcolor="black")
 
     fig.tight_layout()
     fig.savefig(out_dir / "figure10_paired_wilcoxon.png", dpi=300, bbox_inches="tight")

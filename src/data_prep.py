@@ -1,38 +1,16 @@
 import os
 import shutil
-import requests
 from tqdm import tqdm
 from sklearn.model_selection import train_test_split
 import cv2
 import os
+from features.utils import write_frame_manifest
 
 def download_frames(out_path):
-
-    os.makedirs(out_path, exist_ok=True)
-    src = "https://api.github.com/repos/abdul-rasool/GW_data_1000Frames/contents/"
-
-    res = requests.get(src)
-    if res.status_code == 200:
-        f = res.json()
-        v = {}
-
-        for i in f:
-            n = i["name"].split("_")
-            fn = n[1].replace(".jpg", "")
-            p = os.path.join(out_path, f"clip_GuessWhat_{n[0]}")
-            os.makedirs(p, exist_ok=True)
-            if n[0] not in v:
-                v[n[0]] = []
-            v[n[0]].append(
-                (i["download_url"], f"clip_GuessWhat_{n[0]}_frame_{fn}.jpg", p)
-            )
-
-        for k, l in tqdm(v.items(), desc="Downloading frames", total=len(v)):
-            for u, fn, p in l:
-                r = requests.get(u)
-                if r.status_code == 200:
-                    with open(os.path.join(p, fn), "wb") as f:
-                        f.write(r.content)
+    raise RuntimeError(
+        "Participant frames are excluded from this repository. Obtain them "
+        "through the approved study-data procedure and place them under data/frames."
+    )
 
 
 class FrameExtracter:
@@ -83,6 +61,10 @@ class FrameExtracter:
         print("=" * 100)
         print(
             f"Saved {self.num_frames} frames for a total of {len(video_files)} videos"
+        )
+        write_frame_manifest(
+            self.output_dir,
+            os.path.join(self.output_dir, "frame_manifest_v2.csv"),
         )
 
 
@@ -236,8 +218,6 @@ if __name__ == "__main__":
 
     config = Config()
 
-    download_frames(config.FRAMES_DIR)
-
     videos_path = config.RAW_GW_DATA_DIR
     output_base_path = config.INTERIM_DATA_DIR
     labels_df = pd.read_csv(config.LABELS_DATA_PATH)
@@ -246,4 +226,8 @@ if __name__ == "__main__":
 
     SplitVideos.process_and_split_data(labels_df, videos_path, output_base_path)
 
-    FrameExtracter(videos_path, config.FRAMES_DIR, num_frames=10, num_videos=5)
+    if not os.path.isdir(videos_path):
+        raise FileNotFoundError(
+            f"Authorized source videos are required at {videos_path}; they are not distributed here."
+        )
+    FrameExtracter(videos_path, config.FRAMES_DIR, num_frames=10, num_videos=None)

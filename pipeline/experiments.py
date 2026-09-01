@@ -22,7 +22,10 @@ if str(PROJ_ROOT / "src") not in sys.path:
 import matplotlib
 import numpy as np
 import pandas as pd
-import torch
+try:
+    import torch
+except ImportError:  # manifest and metadata tools do not require PyTorch
+    torch = None
 from sklearn.model_selection import KFold
 
 from config import Config
@@ -134,8 +137,9 @@ def get_config() -> Config:
 
 
 def set_seeds() -> None:
-    torch.set_num_threads(1)
-    torch.manual_seed(SEED)
+    if torch is not None:
+        torch.set_num_threads(1)
+        torch.manual_seed(SEED)
     np.random.seed(SEED)
 
 
@@ -192,9 +196,9 @@ def save_fold_membership(save_dir: Path, sample_ids: List[str], labels: np.ndarr
 def rel(path: Path) -> str:
     resolved = Path(path).resolve()
     try:
-        return str(resolved.relative_to(PROJ_ROOT))
+        return resolved.relative_to(PROJ_ROOT).as_posix()
     except ValueError:
-        return str(resolved)
+        return resolved.as_posix()
 
 
 def banner(text: str):

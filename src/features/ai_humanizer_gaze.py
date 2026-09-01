@@ -47,7 +47,7 @@ def replace_annotation_gaze(ai_df, video_num, annot_file, file_name, debug=False
 
     for idx, row in ai_df.iterrows():
 
-        human_df = get_human_gaze_features(annot_file, video_num % 10, frame=idx)
+        human_df = get_human_gaze_features(annot_file, video_num % 10, frame_id=idx)
         human_annotations = get_human_labels_gaze(human_df)
         ai_value = row["Eye Contact"]
         if debug:

@@ -1,9 +1,9 @@
 """Extract reproducible data for Figure 4 from the final feature matrices.
 
 Panel (a) uses summed nonzero AI probability mass and weighted pure-human
-feature mass. Panel (b) uses actual row changes between each AI matrix and its
-stored threshold-specific humanized matrix. The legacy ratio JSON is retained
-only as an audit comparison and is never used as the corrected value.
+feature mass. Panel (b) uses actual different-label human replacements between
+each AI matrix and its stored threshold-specific humanized matrix. Obsolete
+legacy ratios are not exported.
 """
 
 import csv
@@ -36,7 +36,6 @@ THRESHOLDS = [f"0.{i}" for i in range(1, 10)]
 AI_DIR = PROJ_ROOT / "features" / "AI" / "facial"
 PURE_HUMAN_DIR = PROJ_ROOT / "features" / "pure_human" / "facial"
 HUMANIZED_ROOT = PROJ_ROOT / "features" / "AI_Humanized" / "facial" / "thresholds"
-LEGACY_RATIO_PATH = HUMANIZED_ROOT / "human_ratios.json"
 OUT_DIR = RESULTS_DIR / "figure4"
 
 
@@ -173,11 +172,6 @@ def actual_replacement_rows(ai_files: dict[int, Path], threshold_dir: Path) -> d
         )
         total += len(ai)
 
-    legacy = {}
-    if LEGACY_RATIO_PATH.exists():
-        with LEGACY_RATIO_PATH.open(encoding="utf-8") as handle:
-            legacy = json.load(handle).get(threshold_dir.name, {})
-
     return {
         "threshold": threshold_dir.name,
         "changed_frames": replaced,
@@ -186,8 +180,6 @@ def actual_replacement_rows(ai_files: dict[int, Path], threshold_dir: Path) -> d
         "retained_ai_frames": total - replaced,
         "total_frames": total,
         "actual_replacement_percent": round(100 * replaced / total, 4) if total else 0.0,
-        "legacy_reported_percent": legacy.get("overall_human_ratio"),
-        "legacy_reported_frames": legacy.get("total_human_annotations"),
     }
 
 
@@ -225,16 +217,14 @@ def main() -> None:
             "retained_ai_frames",
             "total_frames",
             "actual_replacement_percent",
-            "legacy_reported_percent",
-            "legacy_reported_frames",
         ],
     )
 
     metadata = {
-        "source_project": str(PROJ_ROOT),
-        "source_ai_features": str(AI_DIR),
-        "source_pure_human_features": str(PURE_HUMAN_DIR),
-        "source_humanized_features": str(HUMANIZED_ROOT),
+        "source_project": ".",
+        "source_ai_features": "features/AI/facial",
+        "source_pure_human_features": "features/pure_human/facial",
+        "source_humanized_features": "features/AI_Humanized/facial/thresholds",
         "panel_a_definition": "AI probability mass is the sum of positive FEFE probabilities; human mass is the sum of weighted pure-human feature columns, including NPF.",
         "panel_b_frequency_definition": "Counts of all positive AI class-probability values, binned by their lower confidence tenth; scores below 0.1 are grouped as <0.1.",
         "panel_b_replacement_definition": "A frame is replaced only when the original AI maximum is below the threshold and the stored humanized row is one-hot with a different dominant class. Row changes also include normalization of retained high-confidence AI rows and are reported separately.",

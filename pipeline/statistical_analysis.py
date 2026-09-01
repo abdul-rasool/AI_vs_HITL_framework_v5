@@ -26,8 +26,8 @@ def load_summary(path: Path) -> dict:
 def comment_5_small_n_note():
     """Comment 5: Print the small held-out set acknowledgment."""
     print("\n=== Comment 5: Small-N Acknowledgment ===")
-    print("Held-out test set: 20 videos (10 ASD / 10 NT).")
-    print("One misclassification changes sensitivity by 0.10 (~10 percentage points).")
+    print("Pooled out-of-fold analysis: 100 video-level predictions across five folds; each fold held out 20 videos.")
+    print("One misclassification changes the pooled accuracy by 0.01 (one percentage point).")
     print("All metrics are reported with 95% confidence intervals.")
 
 
@@ -82,7 +82,7 @@ def comment_6_confusion_matrices(ai: dict, hitl: dict) -> pd.DataFrame:
 def comment_7_paired_tests(ai: dict, hitl: dict) -> pd.DataFrame:
     """Comment 7: Paired Wilcoxon signed-rank tests across 5 CV folds."""
     print("\n=== Comment 7: Paired AI vs HITL Statistical Tests (Wilcoxon, N=5 folds) ===")
-    metrics = ["accuracy", "recall", "f1_score", "auroc"]
+    metrics = ["accuracy", "precision", "recall", "f1_score", "auroc"]
     rows = []
     for m in metrics:
         ai_vals = ai["per_fold_metrics"][m]

@@ -20,7 +20,8 @@ OUTPUT="results"
 
 help() {
 cat <<EOF
-Reproduce all experiments and figures.
+Reproduce the analysis from authorized inputs and preserved feature matrices.
+The default workflow does not retrieve or package restricted participant data.
 
 Usage:
   ./run.sh [stage] [--output DIR]
@@ -59,8 +60,8 @@ done
 
 export RESULTS_DIR="$OUTPUT"
 
-"$PYTHON" -c "import torch, sklearn" >/dev/null \
-    || { echo "Missing dependencies. Run: pip install -r requirements.txt"; exit 1; }
+"$PYTHON" -c "import numpy, pandas, sklearn, scipy, matplotlib, torch, cv2, mediapipe, fer" >/dev/null \
+    || { echo "Missing dependencies. Run: python -m pip install -r requirements.txt"; exit 1; }
 
 scripts=(
     build_feature_sets.py
@@ -85,7 +86,7 @@ start=$SECONDS
 echo "== Reproducing paper results =="
 echo "    results       -> $RESULTS_DIR"
 echo "    features      -> features/"
-echo "    data          -> data/"
+echo "    authorized inputs -> data/ (excluded from this repository)"
 
 for ((i=STAGE-1; i<${#scripts[@]}; i++)); do
     printf "\n[%d/%d] %s\n" "$((i+1))" "${#scripts[@]}" "${titles[i]}"

@@ -1,0 +1,57 @@
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pipeline/confidence_threshold_sweep.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pipeline/experiments.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pipeline/figure3_visualize.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pipeline/figure4_extract.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pipeline/paper_figures.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pipeline/results_manifest.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pipeline/statistical_analysis.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'run.sh', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/config.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/data_prep.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/ai_facial.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/ai_gaze.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/ai_humanizer_facial.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/ai_humanizer_gaze.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/features/utils.py', LF will be replaced by CRLF the next time Git touches it
+ .gitignore                                         |   1 [32m+[m
+ README.md                                          |   9 [32m+[m[31m-[m
+ features/pure_human/gaze                           |   1 [31m-[m
+ pipeline/FIGURE4_README.md                         |  25 [31m-[m
+ pipeline/confidence_threshold_sweep.py             |  37 [32m+[m[31m-[m
+ pipeline/experiments.py                            |  14 [32m+[m[31m-[m
+ pipeline/figure3_visualize.py                      |   2 [32m+[m[31m-[m
+ pipeline/figure4_extract.py                        |  24 [32m+[m[31m-[m
+ pipeline/paper_figures.py                          |  24 [32m+[m[31m-[m
+ pipeline/results_manifest.py                       |  26 [32m+[m[31m-[m
+ pipeline/statistical_analysis.py                   |   6 [32m+[m[31m-[m
+ results/figure4/figure4_metadata.json              |   8 [32m+[m[31m-[m
+ results/figure4/figure4_panel_b_intervention.csv   |  20 [32m+[m[31m-[m
+ .../figure10_paired_wilcoxon.png                   | Bin [31m134458[m -> [32m214934[m bytes
+ results/multimodal_figures/figure8_metrics_ci.png  | Bin [31m129719[m -> [32m134278[m bytes
+ .../figure9_confusion_matrices.png                 | Bin [31m176242[m -> [32m150193[m bytes
+ results/paper_composites/figure5_fefe.png          | Bin [31m783037[m -> [32m718550[m bytes
+ results/paper_composites/figure6_eg.png            | Bin [31m670730[m -> [32m618780[m bytes
+ results/paper_composites/figure7_multimodal.png    | Bin [31m802971[m -> [32m737640[m bytes
+ results/results_manifest.csv                       |  24 [32m+[m[31m-[m
+ results/tables/paired_wilcoxon.csv                 |   1 [32m+[m
+ .../thresholds_exps/bootstrap_f1_distributions.png | Bin [31m249744[m -> [32m0[m bytes
+ .../confidence_threshold_metrics.png               | Bin [31m714513[m -> [32m699178[m bytes
+ .../confidence_threshold_metrics_corrected.pdf     | Bin [31m20729[m -> [32m19593[m bytes
+ .../confidence_threshold_metrics_corrected.png     | Bin [31m714513[m -> [32m699178[m bytes
+ .../confidence_threshold_metrics_corrected.svg     | 851 [32m+++++++++[m[31m------------[m
+ .../confidence_threshold_metrics_legacy.png        | Bin [31m731580[m -> [32m0[m bytes
+ .../thresholds_exps/sensitivity_specificity_f1.png | Bin [31m319931[m -> [32m0[m bytes
+ .../thresholds_exps/threshold_sweep_summary.json   |   2 [32m+[m[31m-[m
+ .../threshold_sweep_summary_legacy.json            | 182 [31m-----[m
+ run.ipynb                                          |  80 [31m--[m
+ run.sh                                             |   9 [32m+[m[31m-[m
+ src/config.py                                      |  18 [32m+[m[31m-[m
+ src/data_prep.py                                   |  44 [32m+[m[31m-[m
+ src/features/ai_facial.py                          |  25 [32m+[m[31m-[m
+ src/features/ai_gaze.py                            |  71 [32m+[m[31m-[m
+ src/features/ai_humanizer_facial.py                |  21 [32m+[m[31m-[m
+ src/features/ai_humanizer_gaze.py                  |   2 [32m+[m[31m-[m
+ src/features/utils.py                              |  69 [32m+[m[31m-[m
+ 39 files changed, 653 insertions(+), 943 deletions(-)
