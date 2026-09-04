@@ -4,6 +4,8 @@ This repository excludes participant videos, sampled frames, participant-linked 
 
 In the active gaze implementation, Eye Contact is encoded as 1 when the average gaze angle is below 8 degrees, No Eye Contact as 0 when it is 8 degrees or greater, and NaN is returned when Face Mesh detects no facial landmarks or a frame cannot be read. The committed AI gaze matrices contain 1,000 valid binary values (758 ones and 242 zeros) and no NaN values. The committed humanized gaze matrices contain 1,000 valid binary values (687 ones and 313 zeros) and no NaN values. Gaze humanization changed 483 values: 206 from 0 to 1 and 277 from 1 to 0. Thus, the NaN branch is an implemented fallback that was not encountered in the committed analyzed gaze matrices.
 
+The manuscript results use frozen derived feature matrices generated during the authorized study workflow. The current extraction implementation and an unpinned dependency environment are not asserted to reproduce those matrices exactly. Differences in code behavior, package versions, model assets, or landmark detection can produce a different feature set. Any fresh extraction would require repeating the HITL humanization and all downstream analyses and must be recorded as a new analysis.
+
 Create an isolated environment and install the broad dependency set with:
 
 ```bash
