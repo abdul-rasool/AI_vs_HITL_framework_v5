@@ -44,13 +44,16 @@ To start at a later stage or write outputs to another directory:
 ```
 
 
-The pipeline expects separately authorized access to the excluded data in the expected `data/` layout. The repository includes the final derived feature matrices and saved analysis outputs used for manuscript verification. Reviewers can inspect these outputs without access to participant media, but end-to-end feature re-extraction requires authorized access to the restricted inputs. To protect the included reference outputs, direct any authorized rerun to a separate output directory or preserve copies of `features/` and `results/` before rerunning.
+
+The pipeline expects separately authorized access to restricted source inputs in the expected `data/` layout. The committed feature matrices and saved result files are the reference analysis artifacts used for the manuscript. The current extraction scripts are provided for future authorized analyses; the repository does not claim that they reproduce the reference matrices bit-for-bit. FER, TensorFlow, MediaPipe, OpenCV, model assets, and their versions can affect face, emotion, and landmark detection. A fresh extraction would create a new feature set and would require repeating HITL humanization and all downstream analyses. Freshly extracted features must not be mixed with the reference feature matrices.
+
+
 
 ## Gaze coding and saved-output validation
 
 The active gaze extractor encodes Eye Contact as 1 when the average gaze angle is below 8 degrees and No Eye Contact as 0 when it is 8 degrees or greater. It returns NaN when Face Mesh detects no facial landmarks or when a frame cannot be read.
 
-The committed AI gaze matrices contain 1,000 valid binary values: 758 Eye Contact values and 242 No Eye Contact values, with no NaN values. The committed humanized gaze matrices contain 687 Eye Contact values and 313 No Eye Contact values, also with no NaN values. Humanization changed 483 values: 206 from No Eye Contact to Eye Contact and 277 from Eye Contact to No Eye Contact. The NaN behavior is therefore a fallback implemented in the extractor, not an observed value in the committed analyzed gaze matrices.
+The committed AI gaze matrices contain 1,000 valid binary values: 758 Eye Contact values and 242 No Eye Contact values, with no NaN values. The committed humanized gaze matrices contain 687 Eye Contact values and 313 No Eye Contact values, also with no NaN values. Humanization changed 483 values: 206 from No Eye Contact to Eye Contact and 277 from Eye Contact to No Eye Contact. The NaN behavior is therefore a fallback implemented in the extractor, not an observed value in the committed analyzed gaze matrices. The absence of NaN values in the committed gaze matrices describes the reference analysis artifacts; it is not a claim that every future extraction will produce the same values.
 
 ## Main analysis conventions
 
