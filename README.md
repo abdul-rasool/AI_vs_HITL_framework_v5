@@ -1,4 +1,4 @@
-# AI vs HITL Framework
+# AI vs human-in-the-loop (HITL) Framework
 
 This repository contains the code, feature files, figures, and analysis outputs for the human-in-the-loop (HITL) autism-classification study. It compares AI-only, humanized-AI, pure-human, and multimodal FEFE+EG configurations.
 
