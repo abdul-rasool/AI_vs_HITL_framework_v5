@@ -89,9 +89,7 @@ Generated audit tables and figure files are written under `results/`. Figure-num
 
 ## Citation and contact
 
-Rasool A, Dunlap K, Husic A, Kline A, Azizian P, Wall DP, Washington P
-Balancing Human and AI Features for Digital Autism Diagnostics from Home Videos: Human-In-The-Loop Machine Learning Study
-JMIR AI 2026;5:e84699
-doi: 10.2196/84699
-PMID: 43063479
-PMCID: 13839266
+A related paper (https://ai.jmir.org/2026/1/e84699/) is published in JMIR AI (6.1 impact factor). 
+
+Rasool A, Dunlap K, Husic A, Kline A, Azizian P, Wall DP, Washington P, Balancing Human and AI Features for Digital Autism Diagnostics from Home Videos: Human-In-The-Loop Machine Learning Study.
+JMIR AI 2026;5:e84699, doi: 10.2196/84699, PMID: 43063479, PMCID: 13839266. 
