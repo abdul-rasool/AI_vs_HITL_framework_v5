@@ -89,4 +89,9 @@ Generated audit tables and figure files are written under `results/`. Figure-num
 
 ## Citation and contact
 
-Use the associated manuscript and supplementary materials for the study description, reported metrics, ethical details, and citation information. For access, data-governance, or rerun questions, contact the study PI.
+Rasool A, Dunlap K, Husic A, Kline A, Azizian P, Wall DP, Washington P
+Balancing Human and AI Features for Digital Autism Diagnostics from Home Videos: Human-In-The-Loop Machine Learning Study
+JMIR AI 2026;5:e84699
+doi: 10.2196/84699
+PMID: 43063479
+PMCID: 13839266
